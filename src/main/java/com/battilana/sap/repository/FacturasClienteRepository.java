@@ -48,9 +48,18 @@ public interface FacturasClienteRepository extends JpaRepository<FacturasCliente
             "INNER JOIN B1H_BATT_PROD2.\"OCRD\" T2 ON T1.\"ShortName\" = T2.\"CardCode\" " +
             "INNER JOIN B1H_BATT_PROD2.\"OJDT\" T3 ON T1.\"TransId\"   = T3.\"TransId\" " +
             "INNER JOIN B1H_BATT_PROD2.\"OSLP\" T4 ON T2.\"SlpCode\"   = T4.\"SlpCode\" " +
-            "WHERE T1.\"Account\" IN ('12142001', '12122002', '12132002', '12342001') " +
+            "WHERE T1.\"Account\" IN ('12142001', '12122002', '12132002', '12342001', '12322001', '12332001') " +
             "AND T1.\"BalFcDeb\" > 0 " +
             "AND T1.\"MthDate\" IS NULL " +
+            "AND NOT EXISTS ( " +
+            "SELECT 1 " +
+            "FROM B1H_BATT_PROD2.\"OINV\" X " +
+            "WHERE X.\"CardCode\" = T1.\"ShortName\" " +
+            "AND (X.\"DocTotal\" - IFNULL(X.\"PaidToDate\", 0)) > 0 " +
+            "AND X.\"CardCode\" NOT IN ('C40167525') " +
+            "AND T1.\"Account\" IN ('12142001', '12122002', '12132002') " +
+            "AND SUBSTRING(X.\"NumAtCard\", LOCATE(X.\"NumAtCard\", '-') + 1) = SUBSTRING(T1.\"Ref2\", LOCATE(T1.\"Ref2\", '-') + 1)" +
+            ") " +
             ") AS \"SALDOS_UNIFICADOS\" " +
             "ORDER BY \"vendedor\" ASC, \"nombre\" ASC, \"emision\" ASC", nativeQuery = true)
     List<FacturasPorCobrarResponse> buscarFacturasPorCobrar();
@@ -97,6 +106,15 @@ public interface FacturasClienteRepository extends JpaRepository<FacturasCliente
             "WHERE T1.\"Account\" IN ('12142001', '12122002', '12132002', '12342001') " +
             "AND T1.\"BalFcDeb\" > 0  " +
             "AND T1.\"MthDate\" IS NULL " +
+            "AND NOT EXISTS ( " +
+            "SELECT 1 " +
+            "FROM B1H_BATT_PROD2.\"OINV\" X " +
+            "WHERE X.\"CardCode\" = T1.\"ShortName\" " +
+            "AND (X.\"DocTotal\" - IFNULL(X.\"PaidToDate\", 0)) > 0 " +
+            "AND X.\"CardCode\" NOT IN ('C40167525') " +
+            "AND T1.\"Account\" IN ('12142001', '12122002', '12132002') " +
+            "AND SUBSTRING(X.\"NumAtCard\", LOCATE(X.\"NumAtCard\", '-') + 1) = SUBSTRING(T1.\"Ref2\", LOCATE(T1.\"Ref2\", '-') + 1)" +
+            ") " +
             "AND T1.\"ShortName\" =:ruc " +
             ") AS \"SALDOS_UNIFICADOS\" " +
             "ORDER BY \"vendedor\" ASC, \"emision\" ASC", nativeQuery = true)
@@ -144,6 +162,15 @@ public interface FacturasClienteRepository extends JpaRepository<FacturasCliente
             "WHERE T1.\"Account\" IN ('12142001', '12122002', '12132002', '12342001') " +
             "AND T1.\"BalFcDeb\" > 0 " +
             "AND T1.\"MthDate\" IS NULL " +
+            "AND NOT EXISTS ( " +
+            "SELECT 1 " +
+            "FROM B1H_BATT_PROD2.\"OINV\" X " +
+            "WHERE X.\"CardCode\" = T1.\"ShortName\" " +
+            "AND (X.\"DocTotal\" - IFNULL(X.\"PaidToDate\", 0)) > 0 " +
+            "AND X.\"CardCode\" NOT IN ('C40167525') " +
+            "AND T1.\"Account\" IN ('12142001', '12122002', '12132002') " +
+            "AND SUBSTRING(X.\"NumAtCard\", LOCATE(X.\"NumAtCard\", '-') + 1) = SUBSTRING(T1.\"Ref2\", LOCATE(T1.\"Ref2\", '-') + 1)" +
+            ") " +
             "AND IFNULL(INV.\"SlpCode\", T2.\"SlpCode\") =:slpCode " +
             ") AS \"SALDOS_UNIFICADOS\" " +
             "ORDER BY \"vendedor\" ASC, \"nombre\" ASC, \"emision\" ASC", nativeQuery = true)
@@ -192,6 +219,15 @@ public interface FacturasClienteRepository extends JpaRepository<FacturasCliente
             "WHERE T1.\"Account\" IN ('12142001', '12122002', '12132002', '12342001') " +
             "AND T1.\"BalFcDeb\" > 0 " +
             "AND T1.\"MthDate\" IS NULL " +
+            "AND NOT EXISTS ( " +
+            "SELECT 1 " +
+            "FROM B1H_BATT_PROD2.\"OINV\" X " +
+            "WHERE X.\"CardCode\" = T1.\"ShortName\" " +
+            "AND (X.\"DocTotal\" - IFNULL(X.\"PaidToDate\", 0)) > 0 " +
+            "AND X.\"CardCode\" NOT IN ('C40167525') " +
+            "AND T1.\"Account\" IN ('12142001', '12122002', '12132002') " +
+            "AND SUBSTRING(X.\"NumAtCard\", LOCATE(X.\"NumAtCard\", '-') + 1) = SUBSTRING(T1.\"Ref2\", LOCATE(T1.\"Ref2\", '-') + 1)" +
+            ") " +
             "AND IFNULL(INV.\"SlpCode\", T2.\"SlpCode\") =:slpCode " +
             "AND T1.\"ShortName\" =:ruc" +
             ") AS \"SALDOS_UNIFICADOS\" " +
