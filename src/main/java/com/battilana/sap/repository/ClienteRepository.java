@@ -25,20 +25,6 @@ public interface ClienteRepository extends JpaRepository<Cliente, String> {
             "ORDER BY C.slpCode ASC")
     List<Cliente> findClientesPorIdVendedor(@Param("idVendedor") Integer idVendedor);
 
-    //    @Query("SELECT C " +
-//            "FROM Cliente C " +
-//            "WHERE C.cardCode LIKE 'C%' AND C.frozenFor='N' " +
-//            "AND C.slpCode =:idVendedor " +
-//            "AND LOWER(C.cardName) LIKE LOWER(CONCAT('%', :cardName, '%')) " +
-//            "ORDER BY C.slpCode ASC")
-//    @Query("SELECT DISTINCT C " +
-//            "FROM FacturasCliente FC " +
-//            "INNER JOIN Cliente C ON FC.cardCode = C.cardCode " +
-//            "WHERE FC.slpCode=:idVendedor " +
-//            "AND C.frozenFor='N' " +
-//            "AND YEAR(FC.createDate) BETWEEN :pastYear AND :currentYear " +
-//            "AND LOWER(C.cardName) LIKE LOWER(CONCAT('%', :cardName, '%')) " +
-//            "ORDER BY C.cardName ASC")
     @Query(value = "SELECT DISTINCT * " +
             "FROM (" +
             "SELECT DISTINCT T2.\"CardCode\", T2.\"CardName\", T2.\"E_Mail\", T2.\"LicTradNum\", " +

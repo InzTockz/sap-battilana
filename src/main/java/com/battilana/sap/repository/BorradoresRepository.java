@@ -96,6 +96,7 @@ public interface BorradoresRepository extends JpaRepository<Borradores, Integer>
             "FROM B1H_BATT_PROD2.\"JDT1\" A " +
             "WHERE A.\"Account\" IN ('12142001', '12122002', '12132002', '12342001') " +
             "AND A.\"BalFcDeb\" > 0 " +
+            "AND A.\"MthDate\" IS NULL " +
             "GROUP BY A.\"U_SYP_INFOPE01\" " +
             ") T5 ON T1.\"CardCode\" = T5.\"U_SYP_INFOPE01\" " +
             /* FACTURAS VENCIDAS Y MONTOS */
